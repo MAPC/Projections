@@ -9,6 +9,7 @@ project: execute-dir: project
 
 ```{r, setup, include=FALSE}
 
+
 pacman::p_load(
   tidyverse,
   tidycensus,
@@ -28,9 +29,6 @@ vintage <-  2023
 # Date tag for output files
 prod.date <- Sys.Date()
 
-# Set MAPC at 101 or 97 towns
-reb <- 'MAPC101'
-# reb <- 'MAPC97'
 
 if (grepl('VM',Sys.info()[['nodename']])){
   base <- '//data-sync/Public/DataServices/Projects/Current_Projects/'
@@ -47,15 +45,6 @@ swm.path <- paste0(rwt.path, 'SWM/')
 emp_path <- paste0(root, 'Employment/')
 urb.path <- paste0(root,'UrbanSim_base_pop/')
 raw.path <- paste0(urb.path,'ma_state_base_data_2010_2020_v20261005/')
-
-
-if (reb == 'MAPC97') {
-  input_path <- paste0(swm.path, 'Output_Files/')
-  output_path <- paste0(root, 'Control_Total_Files/SWM/')
-} else {
-  input_path <- paste0(mapcm.path, 'Output_Files/')
-  output_path <- paste0(root, 'Control_Total_Files/MAPCM/')
-}
 
 
 #MAPC/UrbanSim Subregion Crosswalk File.
@@ -107,18 +96,18 @@ dt <- fread(paste0(
     year = yr,
     US_AGEHHDER = case_when(
       AGEP < 15 ~ 0,
-      AGEP >= 15 & AGEP <= 35 ~ 1,
-      AGEP >= 36 & AGEP <= 45 ~ 2,
-      AGEP >= 46 & AGEP <= 65 ~ 3,
-      AGEP >= 66 & AGEP <= 75 ~ 4,
-      AGEP >= 76 ~ 5
+      AGEP >= 15 & AGEP < 35 ~ 1,
+      AGEP >= 35 & AGEP < 45 ~ 2,
+      AGEP >= 45 & AGEP < 65 ~ 3,
+      AGEP >= 65 & AGEP < 75 ~ 4,
+      AGEP >= 75 ~ 5
     ),
     US_HINC = case_when(
-      HINCP2013 <= 35000 ~ "1",
-      HINCP2013 > 35000 & HINCP2013 <= 75000 ~ "2",
-      HINCP2013 > 75000 & HINCP2013 <= 125000 ~ "3",
-      HINCP2013 > 125000 & HINCP2013 <= 225000 ~ "4",
-      HINCP2013 > 225000 ~ "5"
+      HINCP2013 < 35000 ~ "1",
+      HINCP2013 >= 35000 & HINCP2013 < 75000 ~ "2",
+      HINCP2013 >= 75000 & HINCP2013 < 125000 ~ "3",
+      HINCP2013 >= 125000 & HINCP2013 < 225000 ~ "4",
+      HINCP2013 >= 225000 ~ "5"
     ),
     HHSize = case_when(persons == 1 ~ 1, persons == 2 ~ 2, persons == 3 ~ 3, persons >= 4 ~ 4),
     age_of_head_min = case_when(
@@ -259,6 +248,8 @@ fwrite(dt.expand,
 ## 2b - Projection Year Control Totals
 ```{r}
 
+reb <- 'MAPC97'
+
 ctrl.wide <- fread(paste0(output_path,'urbansim_2020baseyear_control_totals_all_segments_SWM.csv'))
 
 for (yr in seq(2025, 2050, 5)) {
@@ -277,18 +268,18 @@ for (yr in seq(2025, 2050, 5)) {
       mutate(
         US_AGEHHDER = case_when(
           AGEP < 15 ~ 0,
-          AGEP >= 15 & AGEP <= 35 ~ 1,
-          AGEP >= 36 & AGEP <= 45 ~ 2,
-          AGEP >= 46 & AGEP <= 65 ~ 3,
-          AGEP >= 66 & AGEP <= 75 ~ 4,
-          AGEP >= 76 ~ 5
+          AGEP >= 15 & AGEP < 35 ~ 1,
+          AGEP >= 35 & AGEP < 45 ~ 2,
+          AGEP >= 45 & AGEP < 65 ~ 3,
+          AGEP >= 65 & AGEP < 75 ~ 4,
+          AGEP >= 75 ~ 5
         ),
         US_HINC = case_when(
-          HINCP2013 <= 35000 ~ "1",
-          HINCP2013 > 35000 & HINCP2013 <= 75000 ~ "2",
-          HINCP2013 > 75000 & HINCP2013 <= 125000 ~ "3",
-          HINCP2013 > 125000 & HINCP2013 <= 225000 ~ "4",
-          HINCP2013 > 225000 ~ "5"
+          HINCP2013 < 35000 ~ "1",
+          HINCP2013 >= 35000 & HINCP2013 < 75000 ~ "2",
+          HINCP2013 >= 75000 & HINCP2013 < 125000 ~ "3",
+          HINCP2013 >= 125000 & HINCP2013 < 225000 ~ "4",
+          HINCP2013 >= 225000 ~ "5"
         ),
         HHSize = case_when(persons == 1 ~ 1,
                            persons == 2 ~ 2, 
@@ -521,18 +512,18 @@ dt <- fread(paste0(
     year = yr,
     US_AGEHHDER = case_when(
       AGEP < 15 ~ 0,
-      AGEP >= 15 & AGEP <= 35 ~ 1,
-      AGEP >= 36 & AGEP <= 45 ~ 2,
-      AGEP >= 46 & AGEP <= 65 ~ 3,
-      AGEP >= 66 & AGEP <= 75 ~ 4,
-      AGEP >= 76 ~ 5
+      AGEP >= 15 & AGEP < 35 ~ 1,
+      AGEP >= 35 & AGEP < 45 ~ 2,
+      AGEP >= 45 & AGEP < 65 ~ 3,
+      AGEP >= 65 & AGEP < 75 ~ 4,
+      AGEP >= 75 ~ 5
     ),
     US_HINC = case_when(
-      HINCP2013 <= 35000 ~ "1",
-      HINCP2013 > 35000 & HINCP2013 <= 75000 ~ "2",
-      HINCP2013 > 75000 & HINCP2013 <= 125000 ~ "3",
-      HINCP2013 > 125000 & HINCP2013 <= 225000 ~ "4",
-      HINCP2013 > 225000 ~ "5"
+      HINCP2013 < 35000 ~ "1",
+      HINCP2013 >= 35000 & HINCP2013 < 75000 ~ "2",
+      HINCP2013 >= 75000 & HINCP2013 < 125000 ~ "3",
+      HINCP2013 >= 125000 & HINCP2013 < 225000 ~ "4",
+      HINCP2013 >= 225000 ~ "5"
     ),
     HHSize = case_when(
       persons == 1 ~ 1, 
@@ -712,19 +703,18 @@ for (yr in seq(2025, 2050, 5)) {
       mutate(
         US_AGEHHDER = case_when(
           AGEP < 15 ~ 0,
-          AGEP >= 15 & AGEP <= 35 ~ 1,
-          AGEP >= 36 & AGEP <= 45 ~ 2,
-          AGEP >= 46 & AGEP <= 65 ~ 3,
-          AGEP >= 66 & AGEP <= 75 ~ 4,
-          AGEP >= 76 ~ 5
-        ),
-        US_HINC = case_when(
-          HINCP2013 <= 35000 ~ "1",
-          HINCP2013 > 35000 & HINCP2013 <= 75000 ~ "2",
-          HINCP2013 > 75000 & HINCP2013 <= 125000 ~ "3",
-          HINCP2013 > 125000 & HINCP2013 <= 225000 ~ "4",
-          HINCP2013 > 225000 ~ "5"
-        ),
+          AGEP >= 15 & AGEP < 35 ~ 1,
+          AGEP >= 35 & AGEP < 45 ~ 2,
+          AGEP >= 45 & AGEP < 65 ~ 3,
+          AGEP >= 65 & AGEP < 75 ~ 4,
+          AGEP >= 75 ~ 5
+        ), US_HINC = case_when(
+          HINCP2013 < 35000 ~ "1",
+          HINCP2013 >= 35000 & HINCP2013 < 75000 ~ "2",
+          HINCP2013 >= 75000 & HINCP2013 < 125000 ~ "3",
+          HINCP2013 >= 125000 & HINCP2013 < 225000 ~ "4",
+          HINCP2013 >= 225000 ~ "5"
+        ), 
         HHSize = case_when(persons == 1 ~ 1,
                            persons == 2 ~ 2, 
                            persons == 3 ~ 3, 

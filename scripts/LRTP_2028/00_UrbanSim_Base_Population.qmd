@@ -140,12 +140,6 @@ pums_data <- pums |>
   # For UrbanSim we then deflate back to 2013, using the cpi deflator 
   mutate(
     HINCP2013 = round((as.numeric(HINCP) * ADJINC) * cpi.deflator, 0),
-    hh_income_group =
-      cut(
-        HINCP2013,
-        breaks = c(-Inf, 35000, 75000, 125000, 225000, Inf),
-        labels = c("1", "2", "3", "4", "5")
-      ),
     tenure = case_when(
       TEN %in% c('1','2') ~ 1,
       TEN %in% c('3','4') ~ 2
