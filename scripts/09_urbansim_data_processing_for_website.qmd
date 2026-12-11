@@ -2161,7 +2161,7 @@ ggsave(
 rm(graph)
 
 # Remove the NA or 0 variables that won't be presented in these charts
-emp.state <- emp.state |> filter(across(everything(), ~!is.na(.x)))
+emp.state <- emp.state |> drop_na()
 
 # Year-over-Year Level Difference (Bar Chart)
 graph <-
@@ -2329,7 +2329,7 @@ for (r in rpa_list) {
       y_var = "pct_diff",
       x_label = "Year",
       y_label = "Percent Change Relative to 2020 (%)",
-      custom_title = "Projected Percent Change in Households",
+      custom_title = "Projected Percent Change in Employment",
       geo = r
     )
   
