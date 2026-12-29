@@ -142,10 +142,13 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
   grid_col   <- "#E3E7EC"
   
   # label color inside segments: dark text on light fills, white on dark
+  # The function determines the brightness of the palette colors, scores them and compares them to the
+  # label colors to determine if black or white label text is appropriate.
   lum <- function(hex) {
     rgb <- grDevices::col2rgb(hex) / 255
     0.2126 * rgb[1, ] + 0.7152 * rgb[2, ] + 0.0722 * rgb[3, ]
   }
+  
   data$.lab_col <- if_else(lum(fills[as.character(data$.g)]) > 0.5,
                            text_dark, "white")
   
@@ -167,41 +170,104 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
   
   legend_title <- if (is.null(group_label) || group_label == "") NULL else group_label
   
-  graph <- ggplot(data = get(df), aes(fill = get(group_var), x = get(x_var), y = get(y_var))) +
-    geom_col(
-      position = stacked,
-      stat = "identity",
-      width = .5,
-      # fill = group_var,
-      color = "black"
-    ) +
-    geom_text(aes(label = scales::comma(get(y_var))), vjust = -1, position = position_dodge(.9)) +
+  graph <- ggplot(data, aes(x = .x, y = .data[[y_var]], fill = .g)) +
+    geom_col(position = bar_pos, width = bar_width,
+             color = "white", linewidth = 0.4) +
+    geom_hline(yintercept = 0, color = text_dark, linewidth = 0.6) +
     labs(
-      title = paste0(custom_title, ", ", geo ," (2020-2050)"),
-      x = x_label,
-      y = y_label,
-      fill = group_label,
-      caption = "Source: MAPC Data Services - Research Division"
+      title    = custom_title,
+      subtitle = paste0(geo, ", 2020–2050"),
+      x        = x_label,
+      y        = if (mode == "fill" && (is.null(y_label) || y_label == "")) "Share of total" else y_label,
+      fill     = legend_title,
+      caption  = "Source: MAPC Data Services - Research Division"
     ) +
+    scale_fill_manual(values = fills) +
     scale_y_continuous(
-      labels = scales::label_comma(),
-      limits = c(if_else(min(get(df)[[y_var]]) < 0, (min(get(df)[[y_var]]) + (0.1*min(get(df)[[y_var]]))), 0),NA),
-      expand = expansion(mult = c(0, .1))
+      labels = if (mode == "fill") scales::label_percent() else label_fn,
+      breaks = scales::breaks_pretty(n = 5),
+      expand = expansion(mult = c(if (has_neg) 0.12 else 0, top_pad))
     ) +
-    theme_bw() +
+    guides(fill = guide_legend(nrow = nlevels(data$.g)+1, title.position = "top")) +
+    theme_minimal(base_size = 14, base_family = base_family) +
     theme(
-      panel.background = element_blank(),
-      panel.border = element_rect(
-        color = "black",
-        fill = NA,
-        size = 1
-      ),
-      plot.title = element_text(color = "black", size = 18),
-      axis.title.x = element_text(color = "black", size = 16),
-      axis.title.y = element_text(color = "black", size = 16),
-      axis.text.x = element_text(color = "black", size = 14),
-      axis.text.y = element_text(color = "black", size = 14)
+      plot.title    = element_text(face = "bold", size = 18, color = text_dark,
+                                   margin = margin(b = 4)),
+      plot.subtitle = element_text(size = 13, color = text_muted,
+                                   margin = margin(b = 10)),
+      plot.caption  = element_text(size = 9.5, color = text_muted, hjust = 0,
+                                   margin = margin(t = 12)),
+      plot.title.position   = "plot",
+      plot.caption.position = "plot",
+      legend.position       = "right",
+      legend.justification  = "left",
+      legend.title          = element_text(size = 12, color = text_muted),
+      legend.text           = element_text(size = 12, color = text_dark),
+      legend.key.size       = unit(0.9, "lines"),
+      legend.margin         = margin(0, 0, 6, 0),
+      axis.title    = element_text(size = 12, color = text_muted),
+      axis.title.x  = element_text(margin = margin(t = 8)),
+      axis.title.y  = element_text(margin = margin(r = 8)),
+      axis.text     = element_text(size = 12, color = text_muted),
+      axis.text.x   = element_text(size = 13, color = text_dark),
+      panel.grid.major.x = element_blank(),
+      panel.grid.minor   = element_blank(),
+      # set directly: a later panel.grid = element_blank() would not override it
+      panel.grid.major.y = if (show_grid) element_line(color = grid_col, linewidth = 0.4)
+      else element_blank(),
+      plot.background    = element_rect(fill = "white", color = NA),
+      plot.margin        = margin(16, 20, 12, 16)
     )
+  
+  # Ensures that if the graph does not have negative values that "0" is represented on the 
+  # y axis
+  if (!has_neg) graph <- graph + expand_limits(y = 0)
+  # If there are no data labels to present, returns the graph and skips the lines which
+  # manage data labels below
+  if (!show_labels) return(graph)
+  
+  if (mode == "dodge") {
+    # value above each bar (below for negatives)
+    graph <- graph + geom_text(
+      aes(label = label_fn(.data[[y_var]]),
+          vjust = if_else(.data[[y_var]] >= 0, -0.5, 1.5),
+          group = .g),
+      position = lab_pos,
+      size = label_size, family = base_family, color = text_dark
+    )
+  } else if (segment_labels != "none") {
+    # label inside each segment, centered
+    graph <- graph + geom_text(
+      aes(
+        label = if_else(
+          abs(.share) >= min_label_share,
+          if (segment_labels == "share") scales::percent(.share, accuracy = 1)
+          else label_fn(.data[[y_var]]),
+          ""
+        ),
+        group = .g,
+        color = .lab_col
+      ),
+      position = lab_pos,
+      size = label_size, family = base_family, fontface = "bold"
+    ) +
+      scale_color_identity()
+  }
+  
+  if (mode == "stack" && show_total) {
+    totals <- data |>
+      group_by(.x) |>
+      summarise(.total = round(sum(.data[[y_var]], na.rm = TRUE), -2),
+                .top   = sum(pmax(.data[[y_var]], 0), na.rm = TRUE),
+                .groups = "drop")
+    graph <- graph + geom_text(
+      data = totals,
+      aes(x = .x, y = .top, label = label_fn(.total)),
+      inherit.aes = FALSE,
+      vjust = -0.6, size = label_size, family = base_family,
+      color = text_dark, fontface = "bold"
+    )
+  }
   
   return(graph)
   
@@ -280,6 +346,7 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
   segment_labels <- match.arg(segment_labels)
   
   # accept a string or a ggplot2 position object
+  # Allows us to format the bars in the graph easily - stack them or put them next to each other.
   mode <- if (is.character(stacked)) {
     match.arg(stacked, c("stack", "fill", "dodge"))
   } else if (inherits(stacked, "PositionFill")) {   # check before Stack:
@@ -292,8 +359,11 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
     stop("`stacked` must be \"stack\", \"fill\" or \"dodge\".")
   }
   
+  # Takes the data frame and makes it such that we dont need to prompt each variable call with get()
   data <- if (is.character(df)) get(df, envir = parent.frame()) else df
   
+  # Creates a variable ".share" which represents the between group variable share 
+  # so it can be used as a label later.
   data <- data |>
     mutate(.x = factor(.data[[x_var]]),
            .g = factor(.data[[group_var]])) |>
@@ -303,9 +373,11 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
   
   has_neg <- any(data[[y_var]] < 0, na.rm = TRUE)
   
+  # Determines the number of groups and assigns them to a color in the color palette
   fills <- rep_len(palette, nlevels(data$.g))
   names(fills) <- levels(data$.g)
   
+  # Graph area colors
   text_dark  <- "#1F2933"
   text_muted <- "#5F6B7A"
   grid_col   <- "#E3E7EC"

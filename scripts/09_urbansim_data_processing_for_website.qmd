@@ -924,7 +924,7 @@ pop.age <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised
 pop.child <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 4)
 
 # Households  
-hhds.type <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 5)
+hhds.type <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 5) |> mutate(`Household Type` = if_else(`Household Type` == "HH with Children", "Households with Children", `Household Type`))
 hhds.age <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 6)
 hhds.income <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 7)
 
@@ -2163,6 +2163,41 @@ for (r in rpa_list) {
 
 # Households by Type
 # State
+graph <-
+  mv.bar.chart_(
+    df = "hh.type.state",
+    x_var = "year",
+    y_var = "hh",
+    group_var = "Household Type",
+    x_label = "Year",
+    y_label = "Households",
+    group_label = "Household Type",
+    custom_title = "Projected Households by Household Type",
+    geo = "Massachusetts",
+    stacked = "stack",
+    label_fn = scales::label_comma(),
+    segment_labels = c("share", "value", "none"),
+    show_labels = TRUE,
+    show_total = TRUE,
+    min_label_share = 0.06,
+    show_grid = TRUE,
+    base_family = "",
+    palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
+    label_size = 3.6
+  )
+
+graph
+
+ggsave(
+  filename = paste0("hh.type_overall.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Households"),
+  width = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
 # RPA
 
 # Households by Householder Age
