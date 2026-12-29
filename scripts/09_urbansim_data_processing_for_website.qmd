@@ -994,6 +994,8 @@ pop.state <- pop |>
   )
 
 # RPA
+
+
 pop.rpa <- pop |>
   group_by(RPA) |> 
   summarise(
@@ -1672,6 +1674,40 @@ ggsave(
 
 rm(graph)
 
+# RPA Comparison 2020 v 2050 (Bar Chart)
+pop.rpa.comp <- pop.rpa |> 
+  filter(year == 2050) |> 
+  arrange(pct_diff.r)
+
+graph <-
+  sv.bar.chart_(
+    df = "pop.rpa.comp",
+    x_var = "RPA",
+    y_var = "pct_diff.r",
+    x_label = "Regional Planning Agency",
+    y_label = "Percent Change Relative to 2020 (%)",
+    custom_title = "Projected Change in Household Population Relative to 2020",
+    geo = "Massachusetts RPAs",
+    label_fn = scales::label_comma(accuracy = 0.1),
+    sort_bars = TRUE
+  ) +
+  # Angle the RPA names to avoid overlap
+  scale_x_discrete(guide = guide_axis(angle = 45))
+
+graph
+
+ggsave(
+  filename = paste0("rpa.pop.pct_diff.r.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Population"),
+  width = 15,
+  height = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
+
 # RPA
 # Overall
 # Create a plot of total population for each RPA.
@@ -1943,6 +1979,40 @@ graph
 
 ggsave(
   filename = paste0("hh_diff.r.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Households"),
+  width = 15,
+  height = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
+
+# RPA Comparison 2020 v 2050 (Bar Chart)
+hh.rpa.comp <- hh.rpa |> 
+  filter(year == 2050) |> 
+  arrange(pct_diff.r)
+
+graph <-
+  sv.bar.chart_(
+    df = "hh.rpa.comp",
+    x_var = "RPA",
+    y_var = "pct_diff.r",
+    x_label = "Regional Planning Agency",
+    y_label = "Percent Change Relative to 2020 (%)",
+    custom_title = "Projected Change in Households Relative to 2020",
+    geo = "Massachusetts RPAs",
+    label_fn = scales::label_comma(accuracy = 0.1),
+    sort_bars = TRUE
+  ) +
+  # Angle the RPA names to avoid overlap
+  scale_x_discrete(guide = guide_axis(angle = 45))
+
+graph
+
+ggsave(
+  filename = paste0("rpa.hh.pct_diff.r.jpeg"),
   plot = get_last_plot(),
   path = paste0(output_path, "/Households"),
   width = 15,
@@ -2230,6 +2300,40 @@ graph
 
 ggsave(
   filename = paste0("emp_diff.r.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Employment"),
+  width = 15,
+  height = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
+
+# RPA Comparison 2020 v 2050 (Bar Chart)
+emp.rpa.comp <- emp.rpa |> 
+  filter(year == 2050) |> 
+  arrange(pct_diff.r)
+
+graph <-
+  sv.bar.chart_(
+    df = "emp.rpa.comp",
+    x_var = "RPA",
+    y_var = "pct_diff.r",
+    x_label = "Regional Planning Agency",
+    y_label = "Percent Change Relative to 2020 (%)",
+    custom_title = "Projected Change in Employment Relative to 2020",
+    geo = "Massachusetts RPAs",
+    label_fn = scales::label_comma(accuracy = 0.1),
+    sort_bars = TRUE
+  ) +
+  # Angle the RPA names to avoid overlap
+  scale_x_discrete(guide = guide_axis(angle = 45))
+
+graph
+
+ggsave(
+  filename = paste0("rpa.emp.pct_diff.r.jpeg"),
   plot = get_last_plot(),
   path = paste0(output_path, "/Employment"),
   width = 15,
