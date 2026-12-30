@@ -968,10 +968,10 @@ pop.state <- pop |>
   mutate(state = 1) |>
   group_by(state) |> 
   summarise(
-    HHPop_2020 = sum(HHPop_2020),
-    HHPop_2030 = sum(HHPop_2030),
-    HHPop_2040 = sum(HHPop_2040),
-    HHPop_2050 = sum(HHPop_2050),
+    HHPop_2020 = sum(HHPop_2020, na.rm = TRUE),
+    HHPop_2030 = sum(HHPop_2030, na.rm = TRUE),
+    HHPop_2040 = sum(HHPop_2040, na.rm = TRUE),
+    HHPop_2050 = sum(HHPop_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -999,10 +999,10 @@ pop.state <- pop |>
 pop.rpa <- pop |>
   group_by(RPA) |> 
   summarise(
-    HHPop_2020 = sum(HHPop_2020),
-    HHPop_2030 = sum(HHPop_2030),
-    HHPop_2040 = sum(HHPop_2040),
-    HHPop_2050 = sum(HHPop_2050),
+    HHPop_2020 = sum(HHPop_2020, na.rm = TRUE),
+    HHPop_2030 = sum(HHPop_2030, na.rm = TRUE),
+    HHPop_2040 = sum(HHPop_2040, na.rm = TRUE),
+    HHPop_2050 = sum(HHPop_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1031,10 +1031,10 @@ pop.age.state <- pop.age |>
   mutate(state = 1) |>
   group_by(state, `Household Population Age Group`) |> 
   summarise(
-    HHPop_2020 = sum(HHPop_2020),
-    HHPop_2030 = sum(HHPop_2030),
-    HHPop_2040 = sum(HHPop_2040),
-    HHPop_2050 = sum(HHPop_2050),
+    HHPop_2020 = sum(HHPop_2020, na.rm = TRUE),
+    HHPop_2030 = sum(HHPop_2030, na.rm = TRUE),
+    HHPop_2040 = sum(HHPop_2040, na.rm = TRUE),
+    HHPop_2050 = sum(HHPop_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1061,10 +1061,10 @@ pop.age.state <- pop.age |>
 pop.age.rpa <- pop.age |>
   group_by(RPA, `Household Population Age Group`) |> 
   summarise(
-    HHPop_2020 = sum(HHPop_2020),
-    HHPop_2030 = sum(HHPop_2030),
-    HHPop_2040 = sum(HHPop_2040),
-    HHPop_2050 = sum(HHPop_2050),
+    HHPop_2020 = sum(HHPop_2020, na.rm = TRUE),
+    HHPop_2030 = sum(HHPop_2030, na.rm = TRUE),
+    HHPop_2040 = sum(HHPop_2040, na.rm = TRUE),
+    HHPop_2050 = sum(HHPop_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1093,10 +1093,10 @@ pop.child.state <- pop.child |>
   mutate(state = 1) |>
   group_by(state) |> 
   summarise(
-    HHPop_2020 = sum(HHPop_2020),
-    HHPop_2030 = sum(HHPop_2030),
-    HHPop_2040 = sum(HHPop_2040),
-    HHPop_2050 = sum(HHPop_2050),
+    HHPop_2020 = sum(HHPop_2020, na.rm = TRUE),
+    HHPop_2030 = sum(HHPop_2030, na.rm = TRUE),
+    HHPop_2040 = sum(HHPop_2040, na.rm = TRUE),
+    HHPop_2050 = sum(HHPop_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1122,10 +1122,10 @@ pop.child.state <- pop.child |>
 pop.child.rpa <- pop.child |>
   group_by(RPA) |> 
   summarise(
-    HHPop_2020 = sum(HHPop_2020),
-    HHPop_2030 = sum(HHPop_2030),
-    HHPop_2040 = sum(HHPop_2040),
-    HHPop_2050 = sum(HHPop_2050),
+    HHPop_2020 = sum(HHPop_2020, na.rm = TRUE),
+    HHPop_2030 = sum(HHPop_2030, na.rm = TRUE),
+    HHPop_2040 = sum(HHPop_2040, na.rm = TRUE),
+    HHPop_2050 = sum(HHPop_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1155,10 +1155,10 @@ hh.state <- hhds.type |>
   filter(`Household Type` == "Total Households") |> 
   group_by(state) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1185,10 +1185,10 @@ hh.rpa <- hhds.type |>
   filter(`Household Type` == "Total Households") |> 
   group_by(RPA) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1218,10 +1218,10 @@ hh.type.state <- hhds.type |>
   filter(`Household Type` != "Total Households") |> 
   group_by(state, `Household Type`) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1250,10 +1250,10 @@ hh.type.rpa <- hhds.type |>
   filter(`Household Type` != "Total Households") |> 
   group_by(RPA, `Household Type`) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1283,10 +1283,10 @@ hh.age.state <- hhds.age |>
   filter(`Householder Age Group` != "Total Households") |> 
   group_by(state, `Householder Age Group`) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1315,10 +1315,10 @@ hh.age.rpa <- hhds.age |>
   filter(`Householder Age Group` != "Total Households") |> 
   group_by(RPA, `Householder Age Group`) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1347,10 +1347,10 @@ hh.income.state <- hhds.income |>
   mutate(state = 1) |>
   group_by(state, `Household Income Group`) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1378,10 +1378,10 @@ hh.income.state <- hhds.income |>
 hh.income.rpa <- hhds.income |>
   group_by(RPA, `Household Income Group`) |> 
   summarise(
-    Households_2020 = sum(Households_2020),
-    Households_2030 = sum(Households_2030),
-    Households_2040 = sum(Households_2040),
-    Households_2050 = sum(Households_2050),
+    Households_2020 = sum(Households_2020, na.rm = TRUE),
+    Households_2030 = sum(Households_2030, na.rm = TRUE),
+    Households_2040 = sum(Households_2040, na.rm = TRUE),
+    Households_2050 = sum(Households_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1411,10 +1411,10 @@ emp.state <- emp |>
   filter(SuperSector == "Total Employment") |> 
   group_by(state, SuperSector) |> 
   summarise(
-    Employment_2020 = sum(Employment_2020),
-    Employment_2030 = sum(Employment_2030),
-    Employment_2040 = sum(Employment_2040),
-    Employment_2050 = sum(Employment_2050),
+    Employment_2020 = sum(Employment_2020, na.rm = TRUE),
+    Employment_2030 = sum(Employment_2030, na.rm = TRUE),
+    Employment_2040 = sum(Employment_2040, na.rm = TRUE),
+    Employment_2050 = sum(Employment_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1444,10 +1444,10 @@ emp.rpa <- emp |>
   dplyr::rename(RPA = rpa_acr) |> 
   group_by(RPA, SuperSector) |> 
   summarise(
-    Employment_2020 = sum(Employment_2020),
-    Employment_2030 = sum(Employment_2030),
-    Employment_2040 = sum(Employment_2040),
-    Employment_2050 = sum(Employment_2050),
+    Employment_2020 = sum(Employment_2020, na.rm = TRUE),
+    Employment_2030 = sum(Employment_2030, na.rm = TRUE),
+    Employment_2040 = sum(Employment_2040, na.rm = TRUE),
+    Employment_2050 = sum(Employment_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1477,10 +1477,10 @@ emp.ss.state <- emp |>
   filter(SuperSector != "Total Employment") |> 
   group_by(state, SuperSector) |> 
   summarise(
-    Employment_2020 = sum(Employment_2020),
-    Employment_2030 = sum(Employment_2030),
-    Employment_2040 = sum(Employment_2040),
-    Employment_2050 = sum(Employment_2050),
+    Employment_2020 = sum(Employment_2020, na.rm = TRUE),
+    Employment_2030 = sum(Employment_2030, na.rm = TRUE),
+    Employment_2040 = sum(Employment_2040, na.rm = TRUE),
+    Employment_2050 = sum(Employment_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1510,10 +1510,10 @@ emp.ss.rpa <- emp |>
   dplyr::rename(RPA = rpa_acr) |> 
   group_by(RPA, SuperSector) |> 
   summarise(
-    Employment_2020 = sum(Employment_2020),
-    Employment_2030 = sum(Employment_2030),
-    Employment_2040 = sum(Employment_2040),
-    Employment_2050 = sum(Employment_2050),
+    Employment_2020 = sum(Employment_2020, na.rm = TRUE),
+    Employment_2030 = sum(Employment_2030, na.rm = TRUE),
+    Employment_2040 = sum(Employment_2040, na.rm = TRUE),
+    Employment_2050 = sum(Employment_2050, na.rm = TRUE),
   ) |>
   ungroup() |> 
   dplyr::rename(
@@ -1848,10 +1848,80 @@ for (r in rpa_list) {
 
 # Population by Age
 # State
+graph <-
+  mv.bar.chart_(
+    df = "pop.age.state",
+    x_var = "year",
+    y_var = "pop",
+    group_var = "Household Population Age Group",
+    x_label = "Year",
+    y_label = "Household Population",
+    group_label = "Household Population Age Group",
+    custom_title = "Projected Household Population by Age Group",
+    geo = "Massachusetts",
+    stacked = "stack",
+    label_fn = scales::label_comma(),
+    segment_labels = c("share", "value", "none"),
+    show_labels = TRUE,
+    show_total = TRUE,
+    min_label_share = 0.06,
+    show_grid = TRUE,
+    base_family = "",
+    palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
+    label_size = 3.6
+  )
+
+graph
+
+ggsave(
+  filename = paste0("pop.age_overall.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Population"),
+  width = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
 # RPA
 
 # Population of Children
 # State
+graph <-
+  mv.bar.chart_(
+    df = "pop.child.state",
+    x_var = "year",
+    y_var = "pop",
+    group_var = "Super",
+    x_label = "Year",
+    y_label = "Employment",
+    group_label = "SuperSector",
+    custom_title = "Projected Employment by Super Sector",
+    geo = "Massachusetts",
+    stacked = "stack",
+    label_fn = scales::label_comma(),
+    segment_labels = c("share", "value", "none"),
+    show_labels = TRUE,
+    show_total = TRUE,
+    min_label_share = 0.06,
+    show_grid = TRUE,
+    base_family = "",
+    palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
+    label_size = 3.6
+  )
+
+graph
+
+ggsave(
+  filename = paste0("emp.ss_overall.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Employment"),
+  width = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
 # RPA
 ```
 
@@ -2202,10 +2272,80 @@ rm(graph)
 
 # Households by Householder Age
 # State
+graph <-
+  mv.bar.chart_(
+    df = "hh.age.state",
+    x_var = "year",
+    y_var = "hh",
+    group_var = "Householder Age Group",
+    x_label = "Year",
+    y_label = "Households",
+    group_label = "Householder Age Group",
+    custom_title = "Projected Households by Householder Age",
+    geo = "Massachusetts",
+    stacked = "stack",
+    label_fn = scales::label_comma(),
+    segment_labels = c("share", "value", "none"),
+    show_labels = TRUE,
+    show_total = TRUE,
+    min_label_share = 0.06,
+    show_grid = TRUE,
+    base_family = "",
+    palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
+    label_size = 3.6
+  )
+
+graph
+
+ggsave(
+  filename = paste0("hh.age_overall.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Households"),
+  width = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
 # RPA
 
 # Households by Household Income Group
 # State
+graph <-
+  mv.bar.chart_(
+    df = "hh.income.state",
+    x_var = "year",
+    y_var = "hh",
+    group_var = "Household Income Group",
+    x_label = "Year",
+    y_label = "Households",
+    group_label = "Household Income Group",
+    custom_title = "Projected Households by Household Type",
+    geo = "Massachusetts",
+    stacked = "stack",
+    label_fn = scales::label_comma(),
+    segment_labels = c("share", "value", "none"),
+    show_labels = TRUE,
+    show_total = TRUE,
+    min_label_share = 0.06,
+    show_grid = TRUE,
+    base_family = "",
+    palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
+    label_size = 3.6
+  )
+
+graph
+
+ggsave(
+  filename = paste0("hh.income_overall.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Households"),
+  width = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
 # RPA
 
 ```
@@ -2519,5 +2659,40 @@ for (r in rpa_list) {
 
 #Employment By Super Sector
 # State
+graph <-
+  mv.bar.chart_(
+    df = "emp.ss.state",
+    x_var = "year",
+    y_var = "emp",
+    group_var = "SuperSector",
+    x_label = "Year",
+    y_label = "Employment",
+    group_label = "SuperSector",
+    custom_title = "Projected Employment by Super Sector",
+    geo = "Massachusetts",
+    stacked = "stack",
+    label_fn = scales::label_comma(),
+    segment_labels = c("share", "value", "none"),
+    show_labels = TRUE,
+    show_total = TRUE,
+    min_label_share = 0.06,
+    show_grid = TRUE,
+    base_family = "",
+    palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
+    label_size = 3.6
+  )
+
+graph
+
+ggsave(
+  filename = paste0("emp.ss_overall.jpeg"),
+  plot = get_last_plot(),
+  path = paste0(output_path, "/Employment"),
+  width = 10,
+  dpi = 320,
+  bg = NULL
+)
+
+rm(graph)
 # RPA
 ```
