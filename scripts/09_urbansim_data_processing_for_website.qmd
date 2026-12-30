@@ -925,8 +925,19 @@ pop.child <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revis
 
 # Households  
 hhds.type <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 5) |> mutate(`Household Type` = if_else(`Household Type` == "HH with Children", "Households with Children", `Household Type`))
-hhds.age <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 6)
-hhds.income <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 7)
+
+hhds.age <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 6)|> mutate(`Householder Age Group` = if_else(`Householder Age Group` == "75p", "75+", `Householder Age Group`))
+
+hhds.income <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 7) |>
+  mutate(
+    `Household Income Group` = case_when(
+      `Household Income Group` == "<=35000" ~ "<=$35,000",
+      `Household Income Group` == "35000-75000" ~ "$35,000-$75,000",
+      `Household Income Group` == "75000-125000" ~ "$75,000-$125,000",
+      `Household Income Group` == "125000-225000" ~ "$125,000-$225,000",
+      `Household Income Group` == ">225000" ~ ">$225,000",
+    )
+  )
 
 # Employment
 emp <- readxl::read_xlsx(paste0(input.path, "LRTP2023_Municipal_Data_revised_20251105.xlsx"), sheet = 8)
@@ -1372,7 +1383,17 @@ hh.income.state <- hhds.income |>
     pct_diff = round(((hh - lag(hh))/lag(hh))*100, 1),
     pct_diff.r = round(((hh - first(hh))/first(hh))*100, 1)
   ) |> 
-  ungroup()
+  ungroup() |>
+  mutate(`Household Income Group` = factor(
+    `Household Income Group`,
+    levels = c(
+      "<=$35,000",
+      "$35,000-$75,000",
+      "$75,000-$125,000",
+      "$125,000-$225,000",
+      ">$225,000"
+    )
+  ))
 
 # RPA
 hh.income.rpa <- hhds.income |>
@@ -1402,7 +1423,17 @@ hh.income.rpa <- hhds.income |>
     pct_diff = round(((hh - lag(hh))/lag(hh))*100, 1),
     pct_diff.r = round(((hh - first(hh))/first(hh))*100, 1)
   ) |> 
-  ungroup()
+  ungroup() |>
+  mutate(`Household Income Group` = factor(
+    `Household Income Group`,
+    levels = c(
+      "<=$35,000",
+      "$35,000-$75,000",
+      "$75,000-$125,000",
+      "$125,000-$225,000",
+      ">$225,000"
+    )
+  ))
 
 # Employment
 # State
@@ -2331,7 +2362,8 @@ graph <-
     show_grid = TRUE,
     base_family = "",
     palette = c("#4E6E9E", "#8FA8CC", "#E3A33B", "#5FA38A", "#B3647A", "#8C8C8C"),
-    label_size = 3.6
+    label_size = 3.6,
+    legend_toggle = TRUE
   )
 
 graph

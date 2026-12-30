@@ -106,6 +106,7 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
                           base_family     = "",
                           palette         = c("#4E6E9E", "#8FA8CC", "#E3A33B",
                                               "#5FA38A", "#B3647A", "#8C8C8C"),
+                          legend_toggle   = FALSE,
                           label_size      = 3.6){
   
   segment_labels <- match.arg(segment_labels)
@@ -188,7 +189,7 @@ mv.bar.chart_ <- function(df, x_var, y_var, group_var,
       breaks = scales::breaks_pretty(n = 5),
       expand = expansion(mult = c(if (has_neg) 0.12 else 0, top_pad))
     ) +
-    guides(fill = guide_legend(nrow = nlevels(data$.g)+1, title.position = "top")) +
+    guides(fill = guide_legend(nrow = nlevels(data$.g)+1, title.position = "top", reverse = legend_toggle)) +
     theme_minimal(base_size = 14, base_family = base_family) +
     theme(
       plot.title    = element_text(face = "bold", size = 18, color = text_dark,
